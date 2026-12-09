@@ -1,0 +1,20 @@
+name: stridedslice-verify
+
+on:
+  push:
+    branches:
+      - 'ci/**'
+  workflow_dispatch:
+
+jobs:
+  stridedslice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DMNN_BUILD_TEST=ON -DMNN_BUILD_SHARED_LIBS=OFF
+      - name: Build run_test.out
+        run: cmake --build build --target run_test.out -j"$(nproc)"
+      - name: Run StridedSlice tests
+        working-directory: build
+        run: ./run_test.out op/stridedslice
